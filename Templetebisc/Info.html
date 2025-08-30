@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeeHoney Project Docs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#0D1B2A] to-[#1B9CFC] text-white min-h-screen">
+
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full flex items-center justify-between bg-black/30 backdrop-blur-lg px-6 py-3 z-40 md:pl-72">
+    <button id="toggleBtn" class="md:hidden text-cyan-300 text-2xl">☰</button>
+    <h2 class="text-lg font-semibold text-cyan-200">📘 Documentation</h2>
+  </nav>
+
+  <!-- Overlay (للموبايل) -->
+  <div id="overlay" class="fixed inset-0 bg-black/50 hidden z-40 md:hidden"></div>
+
+  <!-- Content -->
+  <div class="pt-20 px-6 md:pl-72 space-y-12">
+
+    <!-- Header -->
+<!-- Header -->
+<header class="w-full fixed top-0 z-50 bg-white/10 backdrop-blur-lg border-b border-white/20 shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    
+    <!-- Logo / Title -->
+    <h1 class="font-bold text-2xl bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+      MyWebsite - KhderAhmed
+    </h1>
+    
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex items-center space-x-6">
+      <a href="index.html" class="hover:text-cyan-300 transition">Home</a>
+      <a href="register.html" class="hover:text-cyan-300 transition">Register</a>
+      <a href="about.html" class="hover:text-cyan-300 transition">من نحن</a>
+      <a href="#contact" class="hover:text-cyan-300 transition">تواصل معنا</a>
+      <a href="login.html" class="hover:text-cyan-300 transition">Login</a>
+      <a href="profile.html" class="hover:text-cyan-300 transition">Profile</a>
+      <a href="products.html" class="hover:text-cyan-300 transition">Products</a>
+      <a href="cart.html" class="hover:text-cyan-300 transition">Cart</a>
+      <a href="add-product.html" class="hover:text-cyan-300 transition">Add Product</a>
+      <a href="table.html" class="hover:text-cyan-300 transition">Table</a>
+
+      <!-- Language Dropdown -->
+      <div class="relative">
+        <button id="langBtn"
+          class="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-xl transition flex items-center gap-1 text-sm font-semibold">
+          🌐 Language <span id="langArrow">▼</span>
+        </button>
+        <div id="langMenu"
+          class="absolute right-0 mt-2 w-32 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl hidden flex-col shadow-lg">
+          <a href="#" class="px-4 py-2 hover:bg-white/20 transition">English</a>
+          <a href="#" class="px-4 py-2 hover:bg-white/20 transition">Arabic</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <div class="md:hidden">
+      <button id="menuBtn" class="text-white text-3xl">☰</button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu"
+    class="md:hidden hidden bg-white/10 backdrop-blur-md border-t border-white/20 flex flex-col space-y-3 px-6 py-4">
+    <a href="index.html" class="hover:text-cyan-300 transition">Home</a>
+    <a href="register.html" class="hover:text-cyan-300 transition">Register</a>
+    <a href="about.html" class="hover:text-cyan-300 transition">من نحن</a>
+    <a href="#contact" class="hover:text-cyan-300 transition">تواصل معنا</a>
+    <a href="login.html" class="hover:text-cyan-300 transition">Login</a>
+    <a href="profile.html" class="hover:text-cyan-300 transition">Profile</a>
+    <a href="products.html" class="hover:text-cyan-300 transition">Products</a>
+    <a href="cart.html" class="hover:text-cyan-300 transition">Cart</a>
+    <a href="add-product.html" class="hover:text-cyan-300 transition">Add Product</a>
+    <a href="table.html" class="hover:text-cyan-300 transition">Table</a>
+      <a href="info.html" class="hover:text-cyan-300 transition">Dos</a>
+  </div>
+</header>
+
+
+
+    <!-- Developer Info -->
+    <section class="glass p-6 shadow-lg hover:scale-[1.01] transition">
+      <h2 class="text-2xl font-semibold text-green-300 mb-3">👨‍💻 Developer</h2>
+      <p class="text-white/80">
+        <strong>Khder Gaber Ahmed</strong> — <span class="italic">Information Technology Engineer</span> — Software Engineering <br/>
+        🔗 <a href="https://github.com/KhderAhmed/" target="_blank" class="text-cyan-300 hover:underline">View GitHub Profile</a>
+      </p>
+    </section>
+
+    <!-- Technical Docs -->
+   <section class="grid md:grid-cols-2 gap-6">
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">⚡ TailwindCSS</h2>
+        <p class="text-white/80">استخدمنا <b>TailwindCSS</b> لأنه سريع وخفيف، بيعتمد على <i>Utility Classes</i> 
+        بدل ما نكتب CSS تقليدي. بيعطي تحكم كامل بالـ Responsive Design وبيسهل تعديل الستايل.</p>
+      </div>
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">🧊 Glassmorphism</h2>
+        <p class="text-white/80">أضفنا التأثير الزجاجي باستخدام <i>backdrop-filter: blur</i> مع شفافية وخطوط بسيطة. 
+        بيعطي إحساس عصري وانيق خصوصاً مع الألوان الداكنة.</p>
+      </div>
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">📱 Responsive Design</h2>
+        <p class="text-white/80">كل الصفحات مبنية عشان تشتغل بشكل مثالي على <b>موبايل + تابلت + Desktop</b> باستخدام 
+        Grid & Flexbox من Tailwind.</p>
+      </div>
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">🌙 Dark Mode Toggle</h2>
+        <p class="text-white/80">ضفنا وضع <b>Dark/Light</b> بحيث المستخدم يقدر يغير المظهر بسهولة. كل العناصر 
+        متجاوبة مع الوضعين بدون مشاكل بالألوان.</p>
+      </div>
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition md:col-span-2">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">📊 Charts & Draggable Cards</h2>
+        <p class="text-white/80">لوحة التحكم فيها <b>Charts تفاعلية</b> (Chart.js) لعرض البيانات بشكل واضح، وكمان 
+        <b>Draggable Cards</b> مع حفظ الترتيب لتجربة استخدام نظامية ومرنة.</p>
+      </div>
+
+      <div class="glass p-6 shadow-lg hover:scale-[1.01] transition md:col-span-2">
+        <h2 class="text-2xl font-semibold text-cyan-300 mb-3">🔔 Notifications</h2>
+        <p class="text-white/80">أضفنا إشعارات تفاعلية (Success, Error, Info) لتفاعل مباشر مع المستخدم بشكل أنيق.</p>
+      </div>
+
+    </section>
+
+    <!-- End -->
+    <div class="text-center py-10">
+      <h2 class="text-2xl font-bold text-cyan-200">🚀 THE END</h2>
+    </div>
+
+  </div>
+
+  <!-- Script -->
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+      overlay.classList.toggle("hidden");
+    });
+
+    overlay.addEventListener("click", () => {
+      sidebar.classList.add("-translate-x-full");
+      overlay.classList.add("hidden");
+    });
+  </script>
+
+</body>
+</html>

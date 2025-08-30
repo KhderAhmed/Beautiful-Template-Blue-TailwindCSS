@@ -1,0 +1,18 @@
+# ادخل إلى مجلد مشروعك
+cd /path/to/my-html-project
+
+# تهيئة Git داخل المجلد
+git init
+
+# إضافة كل الملفات
+git add .
+
+# أول commit
+git commit -m "Initial commit"
+
+# ربط المشروع بالمستودع على GitHub
+git remote add origin https://github.com/username/my-html-project.git
+
+# تسمية الفرع الرئيسي main ورفع الملفات
+git branch -M main
+git push -u origin main

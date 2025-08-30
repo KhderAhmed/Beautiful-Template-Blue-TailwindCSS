@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet">
+    <style>
+  body { font-family: 'Poppins', sans-serif; background: #0D1B2A; color:white; }
+  .sidebar {
+    background: rgba(27,156,252,0.05);
+    backdrop-filter: blur(12px);
+    border-right:1px solid rgba(255,255,255,0.1);
+    min-height:100vh;
+    transition: all 0.3s;
+    position:fixed;
+    z-index:50;
+    width:16rem;
+    left:0;
+    top:0;
+  }
+  .sidebar a.active { color: #1B9CFC; font-weight: 600; }
+  .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border-radius:1rem; border:1px solid rgba(255,255,255,0.15); transition: all 0.3s; cursor: grab; }
+  .card:hover { transform: translateY(-4px); box-shadow:0 10px 25px rgba(27,156,252,0.3);}
+  .btn-primary { background: linear-gradient(90deg,#1B9CFC,#0D1B2A); color:white; font-weight:600; border-radius:.75rem; transition: all .3s ease; }
+  .btn-primary:hover { transform: scale(1.05); box-shadow:0 8px 20px rgba(27,156,252,0.5);}
+  input, select, textarea { transition: all 0.3s; }
+  input:focus, select:focus, textarea:focus { outline:none; ring:2; ring-color:#1B9CFC; }
+  .section { padding-top: 2rem; margin-bottom: 2rem; }
+  #mainContent{margin-left:16rem; transition: margin-left 0.3s;}
+  @media(max-width:768px){
+    .sidebar{left:-16rem;}
+    #mainContent{margin-left:0;}
+    .sidebar.show{left:0;}
+  }
+</style>
+  </head>
+  <body class="flex">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <h1 class="text-2xl font-bold text-cyan-300 mb-8 p-6">Dashboard</h1>
+      <nav class="flex flex-col space-y-4 text-white/80 p-6">
+        <a href="#dashboard"
+          class="flex items-center gap-3 hover:text-cyan-300 transition active"><span>🏠</span>
+          Dashboard</a>
+        <a href="#products"
+          class="flex items-center gap-3 hover:text-cyan-300 transition"><span>📦</span>
+          Products</a>
+        <a href="#add-product"
+          class="flex items-center gap-3 hover:text-cyan-300 transition"><span>➕</span>
+          Add Product</a>
+        <a href="#tables"
+          class="flex items-center gap-3 hover:text-cyan-300 transition"><span>📊</span>
+          Tables</a>
+        <a href="#charts"
+          class="flex items-center gap-3 hover:text-cyan-300 transition"><span>📈</span>
+          Charts</a>
+        <a href="docs.html" class="block px-4 py-2 hover:bg-cyan-600 rounded">📘
+          Docs</a>
+
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-6 space-y-8" id="mainContent">
+
+      <!-- Topbar -->
+      <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+        <h2 class="text-2xl font-semibold">Dashboard</h2>
+        <div class="flex items-center gap-4 flex-wrap">
+          <button id="sidebarToggle"
+            class="px-3 py-2 bg-white/10 rounded-xl hover:bg-white/20 md:hidden">☰</button>
+          <input type="text" placeholder="Search..."
+            class="px-4 py-2 rounded-xl bg-white/10 placeholder-white/60 text-white focus:ring-2 focus:ring-cyan-300">
+          <div class="relative">
+            <button id="langBtn"
+              class="px-4 py-2 bg-white/10 rounded-xl hover:bg-white/20 flex items-center gap-2">Language
+              ▼</button>
+            <div id="langMenu"
+              class="absolute right-0 mt-2 w-32 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl hidden flex-col shadow-lg">
+              <a href="#"
+                class="px-4 py-2 hover:bg-white/20 transition">English</a>
+              <a href="#"
+                class="px-4 py-2 hover:bg-white/20 transition">Arabic</a>
+            </div>
+          </div>
+          <div class="relative">
+            <button id="profileBtn"
+              class="px-4 py-2 bg-white/10 rounded-xl hover:bg-white/20 flex items-center gap-2">👤
+              Profile</button>
+            <div id="profileMenu"
+              class="absolute right-0 mt-2 w-36 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl hidden flex-col shadow-lg">
+              <a href="#"
+                class="px-4 py-2 hover:bg-white/20 transition">Settings</a>
+              <a href="#"
+                class="px-4 py-2 hover:bg-white/20 transition">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <section id="dashboard"
+        class="section grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="card p-6 rounded-xl text-center" draggable="true"
+          data-id="1">Users<br><span
+            class="text-cyan-300 font-bold text-xl">120</span></div>
+        <div class="card p-6 rounded-xl text-center" draggable="true"
+          data-id="2">Sales<br><span
+            class="text-cyan-300 font-bold text-xl">85</span></div>
+        <div class="card p-6 rounded-xl text-center" draggable="true"
+          data-id="3">Products<br><span
+            class="text-cyan-300 font-bold text-xl">54</span></div>
+        <div class="card p-6 rounded-xl text-center" draggable="true"
+          data-id="4">Orders<br><span
+            class="text-cyan-300 font-bold text-xl">32</span></div>
+      </section>
+
+      <!-- Charts Section -->
+      <section id="charts"
+        class="section grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-4">
+          <h3 class="text-xl font-semibold mb-4">Sales Overview</h3>
+          <canvas id="salesChart" class="rounded-xl bg-white/10 p-4"></canvas>
+        </div>
+        <div class="card p-4">
+          <h3 class="text-xl font-semibold mb-4">Products Stock</h3>
+          <canvas id="stockChart" class="rounded-xl bg-white/10 p-4"></canvas>
+        </div>
+      </section>
+
+      <!-- Products Table + Add Product -->
+      <section id="products" class="section">
+        <h3 class="text-xl font-semibold mb-4">Products</h3>
+        <div class="overflow-x-auto rounded-xl mb-6">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-white/10">
+              <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">Name</th>
+                <th class="p-4">Category</th>
+                <th class="p-4">Price</th>
+                <th class="p-4">Stock</th>
+                <th class="p-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <tr class="border-t border-white/20 hover:bg-white/10 transition">
+                <td class="p-4">1</td>
+                <td class="p-4">Product A</td>
+                <td class="p-4">Category 1</td>
+                <td class="p-4">$50</td>
+                <td class="p-4">20</td>
+                <td class="p-4 flex gap-2">
+                  <button
+                    class="px-3 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-500 transition text-white text-sm">Update</button>
+                  <button
+                    class="px-3 py-1 rounded-lg bg-red-500 hover:bg-red-600 transition text-white text-sm deleteBtn">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-xl font-semibold mb-4">Add New Product</h3>
+        <form class="card p-6 space-y-4" id="addProductForm">
+          <input type="text" placeholder="Product Name" required
+            class="w-full p-3 rounded-xl bg-white/10 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300">
+          <input type="text" placeholder="Category" required
+            class="w-full p-3 rounded-xl bg-white/10 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300">
+          <input type="number" placeholder="Price" required
+            class="w-full p-3 rounded-xl bg-white/10 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300">
+          <input type="number" placeholder="Stock" required
+            class="w-full p-3 rounded-xl bg-white/10 placeholder-white/60 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300">
+          <button type="submit" class="btn-primary w-full py-3">Add
+            Product</button>
+        </form>
+      </section>
+
+      <!-- Users Table -->
+      <section id="tables" class="section">
+        <h3 class="text-xl font-semibold mb-4">Users Table</h3>
+        <div class="overflow-x-auto rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-white/10">
+              <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">User</th>
+                <th class="p-4">Email</th>
+                <th class="p-4">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-white/20 hover:bg-white/10 transition">
+                <td class="p-4">1</td>
+                <td class="p-4">KHDER G AHMED</td>
+                <td class="p-4">KHDER@example.com</td>
+                <td class="p-4">Admin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+  // Sidebar toggle responsive
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+  sidebarToggle.addEventListener('click', ()=>{
+    sidebar.classList.toggle('show');
+  });
+  document.addEventListener('click', e => {
+    if(window.innerWidth <= 768 && !sidebar.contains(e.target) && !sidebarToggle.contains(e.target)){
+      sidebar.classList.remove('show');
+    }
+  });
+
+  // Dropdowns
+  const langBtn = document.getElementById('langBtn');
+  const langMenu = document.getElementById('langMenu');
+  langBtn.addEventListener('click', () => langMenu.classList.toggle('hidden'));
+  const profileBtn = document.getElementById('profileBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  profileBtn.addEventListener('click', () => profileMenu.classList.toggle('hidden'));
+  document.addEventListener('click', e => {
+    if(!langBtn.contains(e.target) && !langMenu.contains(e.target)) langMenu.classList.add('hidden');
+    if(!profileBtn.contains(e.target) && !profileMenu.contains(e.target)) profileMenu.classList.add('hidden');
+  });
+
+  // Draggable Cards
+  const dashboardSection = document.getElementById('dashboard');
+  const cards = Array.from(dashboardSection.children);
+  function saveOrder(){ const order=Array.from(dashboardSection.children).map(c=>c.dataset.id); localStorage.setItem('dashboardOrder',JSON.stringify(order)); }
+  function loadOrder(){ const order=JSON.parse(localStorage.getItem('dashboardOrder')); if(order){ order.forEach(id=>{ const card = cards.find(c=>c.dataset.id===id); if(card) dashboardSection.appendChild(card); }); } }
+  loadOrder();
+  let dragged;
+  cards.forEach(card=>{
+    card.addEventListener('dragstart', e=>{ dragged=e.target; e.dataTransfer.effectAllowed="move"; });
+    card.addEventListener('dragover', e=> e.preventDefault());
+    card.addEventListener('drop', e=>{
+      e.preventDefault();
+      if(dragged!==e.target){
+        const reference = Array.from(dashboardSection.children).indexOf(e.target) > Array.from(dashboardSection.children).indexOf(dragged);
+        dashboardSection.insertBefore(dragged, reference ? e.target.nextSibling : e.target);
+        saveOrder();
+      }
+    });
+  });
+
+  // Charts
+  new Chart(document.getElementById('salesChart').getContext('2d'), {
+    type:'line',
+    data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{ label:'Sales', data:[12,19,14,21,17,25], borderColor:'#1B9CFC', backgroundColor:'rgba(27,156,252,0.2)', fill:true, tension:0.4 }]},
+    options:{ responsive:true, plugins:{legend:{labels:{color:'white'}}}, scales:{x:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}}, y:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}}}}
+  });
+  new Chart(document.getElementById('stockChart').getContext('2d'), {
+    type:'bar',
+    data:{ labels:['Product A','Product B','Product C'], datasets:[{ label:'Stock', data:[20,15,30], backgroundColor:'#1B9CFC'}]},
+    options:{ responsive:true, plugins:{legend:{labels:{color:'white'}}}, scales:{x:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}}, y:{ticks:{color:'white'}, grid:{color:'rgba(255,255,255,0.1)'}}}}
+  });
+
+  // Add Product
+  const addProductForm = document.getElementById('addProductForm');
+  const productTableBody = document.getElementById('productTableBody');
+  addProductForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const inputs = addProductForm.querySelectorAll('input');
+    const tr = document.createElement('tr');
+    tr.className="border-t border-white/20 hover:bg-white/10 transition";
+    tr.innerHTML=`<td class="p-4">${productTableBody.children.length+1}</td>
+      <td class="p-4">${inputs[0].value}</td>
+      <td class="p-4">${inputs[1].value}</td>
+      <td class="p-4">$${inputs[2].value}</td>
+      <td class="p-4">${inputs[3].value}</td>
+      <td class="p-4 flex gap-2">
+        <button class="px-3 py-1 rounded-lg bg-cyan-400 hover:bg-cyan-500 transition text-white text-sm">Update</button>
+        <button class="px-3 py-1 rounded-lg bg-red-500 hover:bg-red-600 transition text-white text-sm deleteBtn">Delete</button>
+      </td>`;
+    productTableBody.appendChild(tr);
+    inputs.forEach(input=>input.value='');
+    attachDelete();
+  });
+
+  function attachDelete(){
+    const deleteBtns = document.querySelectorAll('.deleteBtn');
+    deleteBtns.forEach(btn=>{
+      btn.onclick=()=>btn.closest('tr').remove();
+    });
+  }
+  attachDelete();
+</script>
+  </body>
+</html>

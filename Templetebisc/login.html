@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="h-screen flex items-center justify-center bg-gradient-to-br from-[#2E3192] to-[#1BFFFF] text-white">
+  
+  <div class="w-[380px] p-[40px] rounded-[20px] bg-white/10 shadow-xl border border-white/20 backdrop-blur-[10px]">
+    <h2 class="text-center mb-[30px] font-semibold text-[24px]">Login</h2>
+    
+    <form action="#">
+      <!-- Email -->
+      <div class="mb-[20px]">
+        <input 
+          type="email" 
+          placeholder="Email" 
+          required 
+          class="w-full p-[14px] rounded-[12px] text-[14px] bg-white/20 placeholder-[#ddd] text-white focus:outline-none focus:ring-2 focus:ring-cyan-300"
+        >
+      </div>
+      
+      <!-- Password -->
+      <div class="mb-[20px]">
+        <input 
+          type="password" 
+          placeholder="Password" 
+          required 
+          class="w-full p-[14px] rounded-[12px] text-[14px] bg-white/20 placeholder-[#ddd] text-white focus:outline-none focus:ring-2 focus:ring-cyan-300"
+        >
+      </div>
+
+      <!-- Remember Me + Forgot Password -->
+      <div class="flex items-center justify-between mb-[20px] text-[14px]">
+        <label class="flex items-center cursor-pointer">
+          <input type="checkbox" class="mr-[8px] w-[16px] h-[16px] accent-cyan-400">
+          Remember Me
+        </label>
+        <a href="#" class="underline hover:text-cyan-200">Forgot Password?</a>
+      </div>
+
+      <!-- Login Button -->
+      <button 
+        type="submit" 
+        class="w-full py-[15px] rounded-[12px] border-0 bg-white/25 font-bold text-[16px] cursor-pointer transition hover:bg-white/45"
+      >
+        Login
+      </button>
+
+      <!-- Register Link -->
+      <div class="text-center mt-[15px] text-[14px]">
+        Don’t have an account? 
+        <a href="register.html" class="underline hover:text-cyan-200">Register</a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
