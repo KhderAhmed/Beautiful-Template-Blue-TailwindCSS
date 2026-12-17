@@ -1,41 +1,41 @@
-# خُطوة | متجر أحذية للجميع
+# Khotwa | Footwear Store
 
-واجهة متجر إلكتروني عربية ثابتة للأحذية، بتصميم متجاوب واتجاه RTL، مبنية باستخدام HTML وCSS وJavaScript دون باك إند أو اعتماد على مكتبات خارجية.
+An Arabic, RTL static storefront for footwear. It is built with HTML, CSS, and JavaScript, with a responsive glass-inspired design and no backend or external library dependencies.
 
-## تشغيل المشروع
+## Run locally
 
-يتطلب Python 3 فقط:
+Python 3 is required:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-ثم افتح [http://localhost:8000](http://localhost:8000). الصفحة الرئيسية تحوّلك تلقائيًا إلى المتجر.
+Then open [http://localhost:8000](http://localhost:8000). The root page redirects to the storefront.
 
-> يمكن فتح ملفات HTML مباشرة، لكن تشغيل خادم محلي أفضل لتجربة التنقل والملفات المحلية.
+> You can open the HTML files directly, but a local server is recommended for navigation and local assets.
 
-## المزايا
+## Features
 
-- أقسام للأحذية الرجالية والنسائية والرياضية والكاجوال.
-- تصفية المنتجات حسب القسم واللون، وبحث بالاسم.
-- إضافة للمفضلة وسلة تسوق تحفظ محتوياتها محليًا في المتصفح.
-- تصميم متجاوب مع الهواتف، بألوان الأخضر والنيلي وتأثير زجاجي.
-- رسومات أحذية SVG محلية لا تحتاج اتصالًا بالإنترنت.
+- Men's, women's, athletic, and casual footwear categories.
+- Filter products by category or color, and search by name.
+- Favorites and a shopping cart saved in the current browser.
+- Responsive mobile layout with green and indigo colors and glass effects.
+- Local SVG shoe illustrations that work offline.
 
-## هيكل الملفات
+## Project structure
 
-- `index.html` — مدخل الموقع.
-- `Templetebisc/home.html` — الصفحة الرئيسية والأقسام.
-- `Templetebisc/products.html` — قائمة المنتجات والبحث والتصفية.
-- `Templetebisc/cart.html` — سلة التسوق.
-- `assets/store.css` — التنسيق والتصميم المتجاوب.
-- `assets/store.js` — بيانات المنتجات والتصفية والسلة والمفضلة.
-- `assets/images/` — رسومات SVG التوضيحية للأحذية.
+- `index.html` — site entry point.
+- `Templetebisc/home.html` — home page and categories.
+- `Templetebisc/products.html` — product listing, search, and filters.
+- `Templetebisc/cart.html` — shopping cart.
+- `assets/store.css` — styling and responsive layout.
+- `assets/store.js` — product data, filters, cart, and favorites.
+- `assets/images/` — illustrative shoe SVGs.
 
-## تخصيص المنتجات
+## Customize products
 
-عدّل مصفوفة `products` في `assets/store.js` لتغيير أسماء المنتجات وأسعارها وأقسامها وألوانها. أضف صور المنتجات إلى `assets/images/` ثم حدّث قيمة `image` لكل منتج.
+Edit the `products` array in `assets/store.js` to update product names, prices, categories, and colors. Add product images to `assets/images/` and update each product's `image` path.
 
-## حدود النسخة الحالية
+## Current limitations
 
-هذا مشروع واجهة أمامية ثابتة للتجربة والعرض. السلة والمفضلة محفوظتان على الجهاز الحالي فقط، وزر إتمام الطلب تجريبي؛ لا توجد قاعدة بيانات أو حسابات مستخدمين أو دفع إلكتروني فعلي. رسومات المنتجات توضيحية ويمكن استبدالها بصور المنتجات الحقيقية.
+This is a static frontend demo. The cart and favorites are stored only in the current browser, and checkout is a demo interaction. There is no database, user account system, or real payment processing. Product graphics are illustrations and can be replaced with actual product photos.
