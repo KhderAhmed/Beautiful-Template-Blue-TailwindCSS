@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d8f2e9"/><stop offset="1" stop-color="#dfe4f8"/></linearGradient>
+    <linearGradient id="shoe" x2="1" y2="1"><stop stop-color="#344b9d"/><stop offset="1" stop-color="#202d61"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#28345f" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="900" height="700" rx="38" fill="url(#bg)"/>
+  <circle cx="690" cy="145" r="95" fill="#fff" opacity=".34"/><circle cx="175" cy="550" r="120" fill="#fff" opacity=".3"/>
+  <ellipse cx="451" cy="526" rx="300" ry="40" fill="#51618a" opacity=".13"/>
+  <g filter="url(#shadow)" transform="rotate(-10 450 370)">
+    <path d="M197 408c79-7 130-37 178-118l42-72c15-25 46-31 69-14l47 35c46 34 101 60 167 78l51 13c32 8 53 34 53 67v29c0 25-20 45-45 45H251c-44 0-68-22-68-47 0-9 5-15 14-16z" fill="url(#shoe)"/>
+    <path d="M190 450h601c19 0 34 15 34 34s-15 34-34 34H250c-47 0-77-18-77-43 0-14 6-22 17-25z" fill="#fbfcff" stroke="#d7deee" stroke-width="8"/>
+    <path d="M422 234l-42 121c58 24 113 37 168 40l48-72M437 257l48 57m-72-9 50 58m-70-5 49 48" fill="none" stroke="#a9b9f4" stroke-width="16" stroke-linecap="round"/>
+    <path d="M567 288c57 37 109 57 170 69M251 410c75-7 130-28 181-69" fill="none" stroke="#7186d0" stroke-width="8" opacity=".75"/>
+  </g>
+  <text x="450" y="630" text-anchor="middle" fill="#34426c" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">EVERYDAY COMFORT</text>
+</svg>

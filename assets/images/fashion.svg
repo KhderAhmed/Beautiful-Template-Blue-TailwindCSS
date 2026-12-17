@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f6e8df"/><stop offset="1" stop-color="#e4dff4"/></linearGradient>
+    <linearGradient id="leather" x2="1" y2="1"><stop stop-color="#9d6846"/><stop offset="1" stop-color="#513523"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#5a4036" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="900" height="700" rx="38" fill="url(#bg)"/>
+  <circle cx="690" cy="145" r="95" fill="#fff" opacity=".38"/><circle cx="175" cy="550" r="120" fill="#fff" opacity=".34"/>
+  <ellipse cx="451" cy="526" rx="300" ry="40" fill="#6c5544" opacity=".14"/>
+  <g filter="url(#shadow)" transform="rotate(-9 450 370)">
+    <path d="M205 400c75-7 139-35 200-91l56-52c22-21 56-23 81-7l58 39c42 28 91 47 153 58l41 8c34 7 59 34 59 68v24c0 27-22 49-49 49H259c-44 0-69-22-69-50 0-23 5-42 15-46z" fill="url(#leather)"/>
+    <path d="M193 449h620c19 0 35 15 35 34v3c0 19-16 35-35 35H255c-47 0-77-18-77-43 0-14 5-24 15-29z" fill="#fdfcf8" stroke="#ddd3c9" stroke-width="8"/>
+    <path d="M473 259c54 42 110 67 178 83M494 286l-50 76m84-51-53 77m94-55-53 73" fill="none" stroke="#d1a883" stroke-width="13" stroke-linecap="round"/>
+    <path d="M235 406c77-4 143-24 202-65" fill="none" stroke="#c39672" stroke-width="8"/>
+    <path d="M285 452h355" stroke="#e8dccb" stroke-width="5" stroke-dasharray="14 14"/>
+  </g>
+  <text x="450" y="630" text-anchor="middle" fill="#604632" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">CLASSIC LEATHER</text>
+</svg>

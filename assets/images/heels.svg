@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4e4ee"/><stop offset="1" stop-color="#e4e6f7"/></linearGradient>
+    <linearGradient id="shoe" x2="1" y2="1"><stop stop-color="#bd668d"/><stop offset="1" stop-color="#713958"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#713958" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="900" height="700" rx="38" fill="url(#bg)"/>
+  <circle cx="690" cy="145" r="95" fill="#fff" opacity=".4"/><circle cx="175" cy="550" r="120" fill="#fff" opacity=".32"/>
+  <ellipse cx="451" cy="526" rx="280" ry="38" fill="#704d64" opacity=".15"/>
+  <g filter="url(#shadow)" transform="rotate(-8 450 370)">
+    <path d="M183 411c105-8 177-42 238-117l72-89c22-26 63-25 82 3l44 64c34 50 84 80 159 99l41 10c34 8 56 34 56 67v11c0 25-20 45-45 45H244c-55 0-82-24-82-57 0-19 7-34 21-36z" fill="url(#shoe)"/>
+    <path d="M162 466c198-2 397 0 667 0 17 0 31 14 31 31v4c0 17-14 31-31 31H250c-54 0-88-22-88-50z" fill="#fff" stroke="#e5d7e1" stroke-width="8"/>
+    <path d="M493 221c28 56 61 91 103 124m-123-93c-28 52-63 95-115 127" fill="none" stroke="#e8b8cf" stroke-width="10" stroke-linecap="round"/>
+    <path d="M513 237c-8 61-28 105-62 147m-30-10-86 134" fill="none" stroke="#f3d9e7" stroke-width="11" stroke-linecap="round"/>
+    <path d="M264 421c67-4 123-22 176-58" fill="none" stroke="#e8b8cf" stroke-width="8"/>
+  </g>
+  <text x="450" y="630" text-anchor="middle" fill="#744664" font-family="Arial,sans-serif" font-size="24" letter-spacing="5">OWN YOUR STYLE</text>
+</svg>
